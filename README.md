@@ -1,32 +1,38 @@
 Commands
 
-	Execute in Google Collab or Jupyter Notebook
+	Execute it in Google Collab.
 
 -----------------------------------------------------------------------------------------------------
 						FUNCTIONAL DESCRIPTION 
 -----------------------------------------------------------------------------------------------------
 
-This project implements a cumulative histogram using the Intel TBB library.
+This project implements a distributed dijkstra algorithm using Apache Spark RDD.
 
-Given a vector of numerical values and a set number of bins, the goal is to compute
-the accumulated number of elements within each histogram range.
 
-The parallel algorithm follows these steps:
+Each vertex represents a city.
 
-The input vector is divided into chunks so that multiple threads can process data concurrently.
+Each edge represents a road with a positive distance.
 
-Each thread computes a local histogram over its assigned range.
+The objective is to compute the minimum road distance from a starting city to a final one.
 
-Local histograms are merged into a global histogram using parallel_reduce.
+The process is as follows:
 
-Once the standard histogram is computed, a prefix sum ( scan() ) is applied to obtain the accumulative histogram.
+1. The graph is represented as an RDD containing each city and its outgoing roads.
+
+2. A second RDD maintains the current best-known distance and predecessor for each city.
+
+3. At each iteration, the graph RDD is joined with the distance RDD.
+
+4. For every city, new candidate distances are generated for its neighbors.
+
+5. All candidates are reduced, keeping only the minimum distance for each city.
+
+6. The algorithm iterates until distances converge or a fixed number of iterations is reached.
 
 
 -----------------------------------------------------------------------------------------------------
 						CODE STRUCTURE
 -----------------------------------------------------------------------------------------------------
 
-P5_SD.ipynb
-
-Main file containing the full implementation.
+- main ipynb file
 
